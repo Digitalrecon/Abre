@@ -1,1 +1,581 @@
+<!DOCTYPE html>
 
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Una carta para ti ❤️</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  background: radial-gradient(ellipse at center, #191414, #050505 75%);
+
+  font-family: Georgia, serif;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: white;
+
+}
+
+#rain {
+
+  position: fixed;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  z-index: 10;
+
+}
+
+.lotso {
+
+  position: absolute;
+
+  top: -120px;
+
+  width: var(--size);
+
+  left: var(--x);
+
+  animation: fall var(--duration) linear var(--delay) infinite;
+
+  filter: drop-shadow(0 3px 8px #ff8eaa88);
+
+}
+
+.lotso svg {
+
+  width: 100%;
+
+  height: auto;
+
+}
+
+@keyframes fall {
+
+  0% {
+
+    transform: translate(0, -10vh) rotate(0deg);
+
+  }
+
+  50% {
+
+    transform: translate(var(--drift), 50vh) rotate(180deg);
+
+  }
+
+  100% {
+
+    transform: translate(0, 115vh) rotate(360deg);
+
+  }
+
+}
+
+.scene {
+
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  perspective: 1200px;
+
+}
+
+.hint {
+
+  position: absolute;
+
+  top: 12%;
+
+  color: #e8d17b;
+
+  font: 11px Arial, sans-serif;
+
+  letter-spacing: 3px;
+
+  text-align: center;
+
+  padding: 0 15px;
+
+}
+
+.envelope-wrap {
+
+  position: relative;
+
+  width: min(85vw, 430px);
+
+  height: 260px;
+
+  cursor: pointer;
+
+  filter: drop-shadow(0 20px 30px #000);
+
+}
+
+.envelope {
+
+  position: absolute;
+
+  inset: 0;
+
+  background: #cbb18b;
+
+  border-radius: 5px;
+
+}
+
+.letter {
+
+  position: absolute;
+
+  z-index: 1;
+
+  left: 7%;
+
+  right: 7%;
+
+  bottom: 7%;
+
+  height: 83%;
+
+  padding: 22px 16px;
+
+  overflow-y: auto;
+
+  background: linear-gradient(145deg, #17140d, #050505);
+
+  border: 1px solid #c6a84d;
+
+  color: #f5d84d;
+
+  text-align: center;
+
+  line-height: 1.7;
+
+  transition: transform 1s ease, z-index 0s;
+
+}
+
+.letter p {
+
+  font-size: clamp(16px, 4vw, 21px);
+
+  text-shadow: 0 0 12px #f5d84d44;
+
+}
+
+.flap {
+
+  position: absolute;
+
+  z-index: 5;
+
+  inset: 0 0 auto;
+
+  height: 62%;
+
+  background: linear-gradient(150deg, #f1e2c4, #b99d73);
+
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+  transform-origin: top;
+
+  transition: transform .9s ease;
+
+}
+
+.front {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 4;
+
+  background: linear-gradient(145deg, #d9c29c, #b79a6e);
+
+  clip-path: polygon(0 100%, 0 0, 50% 58%, 100% 0, 100% 100%);
+
+}
+
+.seal {
+
+  position: absolute;
+
+  z-index: 6;
+
+  top: 55%;
+
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 50px;
+
+  height: 50px;
+
+  border-radius: 50%;
+
+  background: #762c40;
+
+  color: #ffe4a8;
+
+  display: grid;
+
+  place-items: center;
+
+  font-size: 24px;
+
+  transition: opacity .3s;
+
+}
+
+.open-label {
+
+  position: absolute;
+
+  z-index: 7;
+
+  bottom: -60px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  color: #f4d85b;
+
+  font: bold 16px Arial;
+
+  letter-spacing: 7px;
+
+  text-shadow: 0 0 15px #e5c34d;
+
+}
+
+.scene.is-open .flap {
+
+  transform: rotateX(180deg);
+
+  z-index: 0;
+
+}
+
+.scene.is-open .seal,
+
+.scene.is-open .open-label {
+
+  opacity: 0;
+
+}
+
+.scene.is-open .letter {
+
+  z-index: 8;
+
+  transform: translateY(-145px);
+
+  transition-delay: .2s;
+
+}
+
+.again {
+
+  position: absolute;
+
+  bottom: 8%;
+
+  padding: 12px 22px;
+
+  background: transparent;
+
+  border: 1px solid #c9aa55;
+
+  border-radius: 30px;
+
+  color: #f3d56d;
+
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+}
+
+.scene.is-open .again {
+
+  opacity: 1;
+
+  pointer-events: auto;
+
+}
+
+@media(max-height: 650px) {
+
+  .envelope-wrap {
+
+    transform: scale(.82);
+
+  }
+
+  .scene.is-open .envelope-wrap {
+
+    transform: scale(.82);
+
+  }
+
+  .scene.is-open .letter {
+
+    transform: translateY(-120px);
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="rain"></div>
+
+<main class="scene" id="scene">
+
+  <div class="hint">
+
+    HAY ALGO QUE QUIERO QUE LEAS ❤️
+
+  </div>
+
+  <div class="envelope-wrap" id="envelope">
+
+    <div class="envelope">
+
+      <article class="letter">
+
+        <p>
+
+          Ella no lo sabe, pero mientras nos conocíamos,
+
+          dejé mi pasado atrás. Y poco a poco voy mejorando,
+
+          porque un día me juré que cuando el destino me
+
+          diera la oportunidad, ella tendría la parte más
+
+          bonita de mí a pesar de cómo fui tratado
+
+          en el pasado.
+
+        </p>
+
+        <p style="font-size:13px; letter-spacing:3px;">
+
+          ❤️ CON CARIÑO ❤️
+
+        </p>
+
+      </article>
+
+      <div class="flap"></div>
+
+      <div class="front"></div>
+
+      <div class="seal">♥</div>
+
+    </div>
+
+    <div class="open-label">ABRE</div>
+
+  </div>
+
+  <button class="again" id="again">
+
+    CERRAR CARTA
+
+  </button>
+
+</main>
+
+<script>
+
+// OSITOS LOTSO CAYENDO
+
+const rain = document.getElementById("rain");
+
+const lotsoSVG = `
+
+<svg viewBox="0 0 100 112"
+
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+<linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+
+<stop offset="0" stop-color="#ff9db4"/>
+
+<stop offset="1" stop-color="#d94f78"/>
+
+</linearGradient>
+
+</defs>
+
+<ellipse cx="29" cy="19" rx="15" ry="16" fill="#e96b8d"/>
+
+<ellipse cx="71" cy="19" rx="15" ry="16" fill="#e96b8d"/>
+
+<ellipse cx="29" cy="19" rx="7" ry="8" fill="#ffbdc9"/>
+
+<ellipse cx="71" cy="19" rx="7" ry="8" fill="#ffbdc9"/>
+
+<ellipse cx="50" cy="43" rx="35" ry="31" fill="url(#fur)"/>
+
+<ellipse cx="50" cy="81" rx="29" ry="25" fill="url(#fur)"/>
+
+<ellipse cx="18" cy="76" rx="11" ry="22"
+
+transform="rotate(24 18 76)" fill="#e96b8d"/>
+
+<ellipse cx="82" cy="76" rx="11" ry="22"
+
+transform="rotate(-24 82 76)" fill="#e96b8d"/>
+
+<ellipse cx="38" cy="105" rx="13" ry="6" fill="#d94f78"/>
+
+<ellipse cx="62" cy="105" rx="13" ry="6" fill="#d94f78"/>
+
+<ellipse cx="50" cy="53" rx="22" ry="16" fill="#f8d9cf"/>
+
+<circle cx="38" cy="39" r="3.2" fill="#39242a"/>
+
+<circle cx="62" cy="39" r="3.2" fill="#39242a"/>
+
+<ellipse cx="50" cy="49" rx="6" ry="4.5" fill="#75406b"/>
+
+<path d="M50 53 Q46 60 40 57 M50 53 Q54 60 60 57"
+
+fill="none" stroke="#75404d" stroke-width="1.8"
+
+stroke-linecap="round"/>
+
+</svg>
+
+`;
+
+// Crear 35 ositos
+
+for (let i = 0; i < 35; i++) {
+
+  const bear = document.createElement("div");
+
+  bear.className = "lotso";
+
+  bear.innerHTML = lotsoSVG;
+
+  bear.style.setProperty("--x", Math.random() * 100 + "%");
+
+  bear.style.setProperty(
+
+    "--size",
+
+    (30 + Math.random() * 35) + "px"
+
+  );
+
+  bear.style.setProperty(
+
+    "--duration",
+
+    (9 + Math.random() * 15) + "s"
+
+  );
+
+  bear.style.setProperty(
+
+    "--delay",
+
+    (-Math.random() * 20) + "s"
+
+  );
+
+  bear.style.setProperty(
+
+    "--drift",
+
+    (-80 + Math.random() * 160) + "px"
+
+  );
+
+  rain.appendChild(bear);
+
+}
+
+// ABRIR Y CERRAR CARTA
+
+const scene = document.getElementById("scene");
+
+const envelope = document.getElementById("envelope");
+
+const again = document.getElementById("again");
+
+envelope.addEventListener("click", () => {
+
+  scene.classList.add("is-open");
+
+});
+
+again.addEventListener("click", () => {
+
+  scene.classList.remove("is-open");
+
+});
+
+</script>
+
+</body>
+
+</html>
